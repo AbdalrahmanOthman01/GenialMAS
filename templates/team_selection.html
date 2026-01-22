@@ -1,0 +1,251 @@
+{% extends "base.html" %}
+
+{% block title %}Team Selection - Who Wants to Be a Millionaire{% endblock %}
+
+{% block content %}
+<div class="tournament-selection-enhanced">
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-10 col-lg-8">
+        <div class="card shadow-lg">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <img src="{{ url_for('static', filename='images/Genial2-1.png') }}" alt="Logo" class="logo mb-4">
+                    <h1 class="h2 mb-3 font-weight-bold theme-text-primary">
+                        <i class="fas fa-users text-primary me-2"></i>
+                        Select Teams
+                    </h1>
+                    <p class="theme-text-secondary">Choose two teams to compete in the tournament</p>
+                </div>
+
+                <form method="POST" class="row g-4">
+                    {{ form.hidden_tag() }}
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="team1_id" class="form-label theme-text-primary">
+                                <i class="fas fa-user-friends text-primary me-2"></i>Team 1
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-0">
+                                    <i class="fas fa-trophy text-warning"></i>
+                                </span>
+                                {{ form.team1_id(class="form-select form-select-lg border-0 tournament-select") }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-group">
+                            <label for="team2_id" class="form-label theme-text-primary">
+                                <i class="fas fa-user-friends text-success me-2"></i>Team 2
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-0">
+                                    <i class="fas fa-medal text-warning"></i>
+                                </span>
+                                {{ form.team2_id(class="form-select form-select-lg border-0 tournament-select") }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="questions_per_team" class="form-label theme-text-primary">
+                                <i class="fas fa-question-circle text-info me-2"></i>Questions per Team
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-0">
+                                    <i class="fas fa-hashtag text-info"></i>
+                                </span>
+                                <select name="questions_per_team" class="form-select form-select-lg border-0 tournament-select" required>
+                                    <option value="3">3 Questions</option>
+                                    <option value="5" selected>5 Questions</option>
+                                    <option value="7">7 Questions</option>
+                                    <option value="10">10 Questions</option>
+                                    <option value="15">15 Questions</option>
+                                </select>
+                            </div>
+                            <div class="form-text theme-text-secondary">
+                                <small>Each team will answer the same number of questions</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 text-center mt-4">
+                        <div class="alert alert-info theme-bg-glass border-0 theme-text-primary">
+                            <i class="fas fa-info-circle me-2"></i>
+                            Make sure to select two different teams for the competition
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="d-flex gap-3 justify-content-center">
+                            {{ form.submit(class="btn btn-primary btn-lg px-5 py-3") }}
+                            <a href="{{ url_for('mode_selection') }}" class="btn btn-outline-light btn-lg px-5 py-3">
+                                <i class="fas fa-arrow-left me-2"></i>Back
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Teams Preview -->
+                <div class="row mt-5 g-4">
+                    <div class="col-md-6">
+                        <div class="card theme-bg-glass border-0">
+                            <div class="card-body text-center p-4">
+                                <div class="team-preview-icon mb-3">
+                                    <i class="fas fa-users fa-3x text-primary"></i>
+                                </div>
+                                <h5 class="card-title theme-text-primary">Team 1</h5>
+                                <p class="card-text theme-text-secondary">First competing team</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="card theme-bg-glass border-0">
+                            <div class="card-body text-center p-4">
+                                <div class="team-preview-icon mb-3">
+                                    <i class="fas fa-users fa-3x text-success"></i>
+                                </div>
+                                <h5 class="card-title theme-text-primary">Team 2</h5>
+                                <p class="card-text theme-text-secondary">Second competing team</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-center mt-4">
+                    <div class="row">
+                        <div class="col-12">
+                        <div class="tournament-rules rounded p-4">
+                                <h6 class="theme-text-primary mb-3">
+                                    <i class="fas fa-scroll text-warning me-2"></i>Tournament Rules
+                                </h6>
+                                <div class="row text-start">
+                                    <div class="col-md-6">
+                                        <ul class="list-unstyled theme-text-muted small">
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Each team gets equal turns</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>30 seconds per question</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Lifelines available</li>
+                                        </ul>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <ul class="list-unstyled theme-text-muted small">
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Points awarded for correct answers</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Winner determined by total score</li>
+                                            <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Fun and fair competition</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Theme-aware text and background classes */
+.theme-text-primary {
+    color: var(--primary-text) !important;
+}
+
+.theme-text-secondary {
+    color: var(--secondary-text) !important;
+}
+
+.theme-text-muted {
+    color: var(--muted-text) !important;
+}
+
+.theme-bg-glass {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--glass-border) !important;
+}
+
+/* Tournament selection enhanced styling for theme compatibility */
+.tournament-selection-enhanced select.tournament-select {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+    border: 1px solid var(--border-color) !important;
+    background-image: none !important; /* Remove any existing background images */
+}
+
+.tournament-selection-enhanced select.tournament-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23495057' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 1rem !important;
+    padding-right: 2.5rem !important; /* Make room for the arrow */
+}
+
+.tournament-selection-enhanced .tournament-select:focus {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+    border-color: var(--primary-accent) !important;
+    box-shadow: 0 0 0 0.2rem rgba(79, 140, 255, 0.25) !important;
+}
+
+.tournament-selection-enhanced .tournament-select option {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+}
+
+.team-preview-icon {
+    position: relative;
+    display: inline-block;
+}
+
+.team-preview-icon::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: var(--primary-gradient);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.2;
+    animation: pulse-team 3s ease-in-out infinite;
+}
+
+@keyframes pulse-team {
+    0%, 100% { transform: scale(1); opacity: 0.2; }
+    50% { transform: scale(1.1); opacity: 0.4; }
+}
+
+.form-select:not(.tournament-select) {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+}
+
+.form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(79, 140, 255, 0.25) !important;
+}
+
+.tournament-rules {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+}
+
+.card {
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+</style>
+{% endblock %}

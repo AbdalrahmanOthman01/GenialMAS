@@ -1,0 +1,399 @@
+{% extends "base.html" %}
+
+{% block title %}Timer - Who Wants to Be a Millionaire{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <img src="{{ url_for('static', filename='images/Genial2-1.png') }}" alt="Logo" class="logo mb-4">
+                    <h1 class="h2 mb-3 font-weight-bold text-white">
+                        <i class="fas fa-clock text-info me-2"></i>
+                        Professional Timer
+                    </h1>
+                    <p class="text-white-50">Countdown timer for quiz competitions</p>
+                </div>
+
+                <!-- Timer Display -->
+                <div class="timer-display mb-5">
+                    <div class="countdown-circle-large" id="countdown-circle">
+                        <div class="timer-content-large">
+                            <div class="timer-number-large" id="timer-number">00</div>
+                            <div class="timer-label-large">seconds</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Controls -->
+                <div class="timer-controls mb-4">
+                    <div class="row g-3">
+                        <div class="col-12">
+                            <label for="time-input" class="form-label text-white">
+                                <i class="fas fa-stopwatch text-warning me-2"></i>Set Timer Duration
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-0">
+                                    <i class="fas fa-clock text-white-50"></i>
+                                </span>
+                                <input type="number" class="form-control form-control-lg border-0 bg-white bg-opacity-10 text-white" id="time-input" placeholder="Enter seconds" min="1" max="3600">
+                                <span class="input-group-text bg-transparent border-0 text-white-50">
+                                    seconds
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="control-buttons">
+                    <div class="row g-3">
+                        <div class="col-md-4">
+                            <button class="btn btn-success btn-lg w-100 py-3" id="start-timer">
+                                <i class="fas fa-play fa-lg me-2"></i>
+                                <div class="button-text">Start</div>
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-warning btn-lg w-100 py-3" id="pause-timer">
+                                <i class="fas fa-pause fa-lg me-2"></i>
+                                <div class="button-text">Pause</div>
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button class="btn btn-danger btn-lg w-100 py-3" id="stop-timer">
+                                <i class="fas fa-stop fa-lg me-2"></i>
+                                <div class="button-text">Stop</div>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Timer Status -->
+                <div class="timer-status mt-4">
+                    <div class="alert alert-info bg-white bg-opacity-10 border-0 text-white" id="timer-status">
+                        <i class="fas fa-info-circle me-2"></i>
+                        Set a timer duration and click Start to begin countdown
+                    </div>
+                </div>
+
+                <!-- Quick Timer Buttons -->
+                <div class="quick-timers mt-4">
+                    <h6 class="text-white mb-3">
+                        <i class="fas fa-bolt text-warning me-2"></i>Quick Timers
+                    </h6>
+                    <div class="row g-2">
+                        <div class="col-6 col-md-3">
+                            <button class="btn btn-outline-primary btn-sm w-100 quick-timer" data-seconds="30">
+                                30s
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button class="btn btn-outline-primary btn-sm w-100 quick-timer" data-seconds="60">
+                                1m
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button class="btn btn-outline-primary btn-sm w-100 quick-timer" data-seconds="300">
+                                5m
+                            </button>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <button class="btn btn-outline-primary btn-sm w-100 quick-timer" data-seconds="600">
+                                10m
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.timer-display {
+    display: flex;
+    justify-content: center;
+    margin: 3rem 0;
+}
+
+.countdown-circle-large {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #4ade80, #22c55e, #16a34a, #15803d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.countdown-circle-large.warning {
+    background: conic-gradient(from 0deg, #fbbf24, #f59e0b, #d97706, #b45309);
+}
+
+.countdown-circle-large.danger {
+    background: conic-gradient(from 0deg, #f87171, #ef4444, #dc2626, #b91c1c);
+}
+
+.timer-content-large {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 2px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary-accent);
+}
+
+.timer-number-large {
+    font-size: 3.5rem;
+    font-weight: 900;
+    margin-bottom: 0.25rem;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+}
+
+.timer-label-large {
+    font-size: 0.9rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.timer-controls {
+    margin: 2rem 0;
+}
+
+.control-buttons {
+    margin: 2rem 0;
+}
+
+.button-text {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.timer-status {
+    transition: all 0.3s ease;
+}
+
+.quick-timers {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+    padding: 1.5rem;
+}
+
+.quick-timer {
+    transition: all 0.3s ease;
+    border-width: 2px;
+}
+
+.quick-timer:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(79, 140, 255, 0.3);
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(79, 140, 255, 0.25) !important;
+}
+
+.card {
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* Pulse animation for active timer */
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7); }
+    70% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.timer-active .countdown-circle-large {
+    animation: pulse 2s infinite;
+}
+</style>
+
+<script>
+// Professional Timer Logic
+document.addEventListener('DOMContentLoaded', function() {
+    let timer = 0;
+    let timerInterval;
+    let isRunning = false;
+    let isPaused = false;
+
+    const timerNumber = document.getElementById('timer-number');
+    const countdownCircle = document.getElementById('countdown-circle');
+    const timerStatus = document.getElementById('timer-status');
+    const timeInput = document.getElementById('time-input');
+
+    // Initialize display
+    updateDisplay(0);
+    updateStatus('Set a timer duration and click Start to begin countdown');
+
+    function startTimer() {
+        if (timer <= 0) {
+            const inputValue = parseInt(timeInput.value);
+            if (!inputValue || inputValue <= 0) {
+                alert('Please enter a valid timer duration');
+                return;
+            }
+            timer = inputValue;
+        }
+
+        isRunning = true;
+        isPaused = false;
+        updateStatus('Timer running...', 'success');
+
+        timerInterval = setInterval(() => {
+            timer--;
+            updateDisplay(timer);
+
+            if (timer <= 0) {
+                stopTimer();
+                playAlarm();
+                updateStatus('Time\'s up!', 'warning');
+                alert('Timer finished!');
+            }
+        }, 1000);
+    }
+
+    function pauseTimer() {
+        if (isRunning) {
+            clearInterval(timerInterval);
+            isRunning = false;
+            isPaused = true;
+            updateStatus('Timer paused', 'info');
+        }
+    }
+
+    function stopTimer() {
+        clearInterval(timerInterval);
+        isRunning = false;
+        isPaused = false;
+        timer = 0;
+        updateDisplay(0);
+        updateStatus('Timer stopped', 'danger');
+        countdownCircle.classList.remove('warning', 'danger');
+    }
+
+    function updateDisplay(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        const remainingSeconds = seconds % 60;
+
+        if (minutes > 0) {
+            timerNumber.textContent = `${minutes}:${remainingSeconds.toString().padStart(2, '0')}`;
+        } else {
+            timerNumber.textContent = seconds.toString().padStart(2, '0');
+        }
+
+        // Update circle color based on time remaining
+        countdownCircle.classList.remove('warning', 'danger');
+
+        if (seconds <= 10 && seconds > 0) {
+            countdownCircle.classList.add('danger');
+        } else if (seconds <= 30 && seconds > 10) {
+            countdownCircle.classList.add('warning');
+        }
+    }
+
+    function updateStatus(message, type = 'info') {
+        timerStatus.className = `alert alert-${type} bg-white bg-opacity-10 border-0 text-white`;
+        timerStatus.innerHTML = `<i class="fas fa-info-circle me-2"></i>${message}`;
+    }
+
+    function playAlarm() {
+        // Create audio context for alarm sound
+        try {
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.setValueAtTime(600, audioContext.currentTime + 0.1);
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime + 0.2);
+
+            gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+            gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.5);
+        } catch (e) {
+            console.log('Audio not supported');
+        }
+    }
+
+    // Event listeners
+    document.getElementById('start-timer').addEventListener('click', function() {
+        if (isPaused) {
+            startTimer();
+        } else if (!isRunning) {
+            startTimer();
+        }
+    });
+
+    document.getElementById('pause-timer').addEventListener('click', pauseTimer);
+    document.getElementById('stop-timer').addEventListener('click', stopTimer);
+
+    // Quick timer buttons
+    document.querySelectorAll('.quick-timer').forEach(btn => {
+        btn.addEventListener('click', function() {
+            const seconds = parseInt(this.dataset.seconds);
+            timeInput.value = seconds;
+            timer = seconds;
+            updateDisplay(seconds);
+            updateStatus(`Timer set to ${seconds} seconds`, 'info');
+        });
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', function(e) {
+        if (e.code === 'Space') {
+            e.preventDefault();
+            if (isRunning) {
+                pauseTimer();
+            } else {
+                startTimer();
+            }
+        } else if (e.code === 'Escape') {
+            stopTimer();
+        }
+    });
+
+    // Visual feedback for active timer
+    const timerContainer = document.querySelector('.timer-display');
+    setInterval(() => {
+        if (isRunning) {
+            timerContainer.classList.add('timer-active');
+        } else {
+            timerContainer.classList.remove('timer-active');
+        }
+    }, 100);
+});
+</script>
+{% endblock %}

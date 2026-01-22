@@ -1,0 +1,236 @@
+{% extends "base.html" %}
+
+{% block title %}Individual Selection - Who Wants to Be a Millionaire{% endblock %}
+
+{% block content %}
+<div class="tournament-selection-enhanced">
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg">
+            <div class="card-body p-5">
+                <div class="text-center mb-5">
+                    <img src="{{ url_for('static', filename='images/Genial2-1.png') }}" alt="Logo" class="logo mb-4">
+                    <h1 class="h2 mb-3 font-weight-bold theme-text-primary">
+                        <i class="fas fa-user text-success me-2"></i>
+                        Select Player
+                    </h1>
+                    <p class="theme-text-secondary">Choose an individual player for the tournament</p>
+                </div>
+
+                <form method="POST" class="row g-4">
+                    {{ form.hidden_tag() }}
+
+                    <div class="col-12">
+                        <div class="form-group">
+                            <label for="team_id" class="form-label theme-text-primary">
+                                <i class="fas fa-user-circle text-success me-2"></i>Select Player
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-transparent border-0">
+                                    <i class="fas fa-star text-warning"></i>
+                                </span>
+                                {{ form.team_id(class="form-select form-select-lg border-0 tournament-select") }}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 text-center mt-4">
+                        <div class="alert alert-success theme-bg-glass border-0 theme-text-primary">
+                            <i class="fas fa-lightbulb me-2"></i>
+                            Individual mode features a points ladder and lifelines
+                        </div>
+                    </div>
+
+                    <div class="col-12">
+                        <div class="d-flex gap-3 justify-content-center">
+                            {{ form.submit(class="btn btn-success btn-lg px-5 py-3") }}
+                            <a href="{{ url_for('mode_selection') }}" class="btn btn-outline-light btn-lg px-5 py-3">
+                                <i class="fas fa-arrow-left me-2"></i>Back
+                            </a>
+                        </div>
+                    </div>
+                </form>
+
+                <!-- Player Preview -->
+                <div class="row mt-5">
+                    <div class="col-12">
+                        <div class="card theme-bg-glass border-0">
+                            <div class="card-body text-center p-4">
+                                <div class="player-preview-icon mb-3">
+                                    <i class="fas fa-user-astronaut fa-4x text-success"></i>
+                                </div>
+                                <h4 class="card-title theme-text-primary mb-3">Individual Champion</h4>
+                                <p class="card-text theme-text-secondary mb-4">
+                                    Compete for the highest score on the points ladder!
+                                </p>
+
+                                <div class="row text-center">
+                                    <div class="col-4">
+                                        <div class="stat-item">
+                                            <i class="fas fa-clock text-warning fa-2x mb-2"></i>
+                                            <div class="stat-label small theme-text-muted">30s per Question</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-item">
+                                            <i class="fas fa-question text-info fa-2x mb-2"></i>
+                                            <div class="stat-label small theme-text-muted">Multiple Choice</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-4">
+                                        <div class="stat-item">
+                                            <i class="fas fa-trophy text-warning fa-2x mb-2"></i>
+                                            <div class="stat-label small theme-text-muted">Points Ladder</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Features -->
+                <div class="text-center mt-4">
+                    <div class="individual-features rounded p-4">
+                        <h6 class="theme-text-primary mb-3">
+                            <i class="fas fa-gamepad text-success me-2"></i>Individual Mode Features
+                        </h6>
+                        <div class="row text-start">
+                            <div class="col-md-6">
+                                <ul class="list-unstyled theme-text-muted small">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Points ladder system</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>30-second timer per question</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Phone-a-friend lifeline</li>
+                                </ul>
+                            </div>
+                            <div class="col-md-6">
+                                <ul class="list-unstyled theme-text-muted small">
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>50-50 lifeline</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Progressive difficulty</li>
+                                    <li class="mb-2"><i class="fas fa-check text-success me-2"></i>Score tracking</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+/* Theme-aware text and background classes */
+.theme-text-primary {
+    color: var(--primary-text) !important;
+}
+
+.theme-text-secondary {
+    color: var(--secondary-text) !important;
+}
+
+.theme-text-muted {
+    color: var(--muted-text) !important;
+}
+
+.theme-bg-glass {
+    background: var(--glass-bg) !important;
+    backdrop-filter: blur(10px) !important;
+    border: 1px solid var(--glass-border) !important;
+}
+
+/* Tournament selection enhanced styling for theme compatibility */
+.tournament-selection-enhanced select.tournament-select {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+    border: 1px solid var(--border-color) !important;
+    background-image: none !important; /* Remove any existing background images */
+}
+
+.tournament-selection-enhanced select.tournament-select {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23495057' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e") !important;
+    background-repeat: no-repeat !important;
+    background-position: right 0.75rem center !important;
+    background-size: 1rem !important;
+    padding-right: 2.5rem !important; /* Make room for the arrow */
+}
+
+.tournament-selection-enhanced .tournament-select:focus {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+    border-color: var(--primary-accent) !important;
+    box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25) !important;
+}
+
+.tournament-selection-enhanced .tournament-select option {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+}
+
+.player-preview-icon {
+    position: relative;
+    display: inline-block;
+}
+
+.player-preview-icon::before {
+    content: '';
+    position: absolute;
+    top: -15px;
+    left: -15px;
+    right: -15px;
+    bottom: -15px;
+    background: var(--success-gradient);
+    border-radius: 50%;
+    z-index: -1;
+    opacity: 0.2;
+    animation: pulse-player 3s ease-in-out infinite;
+}
+
+@keyframes pulse-player {
+    0%, 100% { transform: scale(1); opacity: 0.2; }
+    50% { transform: scale(1.1); opacity: 0.4; }
+}
+
+.form-select:not(.tournament-select) {
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23ffffff' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+}
+
+.form-select:focus {
+    box-shadow: 0 0 0 0.2rem rgba(34, 197, 94, 0.25) !important;
+}
+
+.stat-item {
+    padding: 1rem;
+    border-radius: 10px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    transition: all 0.3s ease;
+}
+
+.stat-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.individual-features {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+}
+
+.card {
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+</style>
+{% endblock %}

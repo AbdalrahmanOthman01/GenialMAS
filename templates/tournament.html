@@ -1,0 +1,1188 @@
+{% extends "base.html" %}
+
+{% block title %}Tournament - Who Wants to Be a Millionaire{% endblock %}
+
+{% block content %}
+<div class="tournament-container" data-mode="{{ mode }}" data-correct-option="{{ question[6] }}" data-team1="{{ team1_name }}" data-team2="{{ team2_name }}" data-current-team="{{ current_team_name }}">
+    <!-- Top Header Bar -->
+    <div class="tournament-header">
+        <div class="header-left">
+            <img src="{{ url_for('static', filename='images/Genial2-1.png') }}" alt="Logo" class="header-logo">
+            <div class="header-title">
+                <h1 class="mb-0">Tournament</h1>
+                <div class="question-counter">
+                    <span class="badge bg-info text-dark">
+                        <i class="fas fa-tag me-1"></i>Question {{ question_count + 1 }}
+                    </span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Timer in Header -->
+        <div class="header-timer">
+            <div class="countdown-circle-small" id="countdown-circle">
+                <div class="timer-number" id="timer-number">30</div>
+                <div class="timer-label">sec</div>
+            </div>
+        </div>
+
+        <!-- Scores/Teams in Header -->
+        <div class="header-scores">
+            {% if mode == 'individual' %}
+                <div class="score-display">
+                    <div class="score-label">Score</div>
+                    {% set ladder_values = ['Start', '10', '20', '40', '50', '70', '90', '100', '120', '140', '150', '170', '190', '200'] %}
+                    <div class="score-value" id="current-score" data-step="{{ question_count }}">{{ ladder_values[question_count] }}</div>
+                </div>
+            {% else %}
+                <div class="teams-score-compact">
+                    {% set questions_per_team = session.get('questions_per_team', 5) %}
+                    {% set team_questions_answered = session.get('team_questions_answered', {}) %}
+                    {% set team1_answered = team_questions_answered.get(session['selected_team1']|string, 0) %}
+                    {% set team2_answered = team_questions_answered.get(session['selected_team2']|string, 0) %}
+
+                    <div class="team-score-compact {{ 'active' if current_team_name == team1_name else '' }}" id="team1-card">
+                        <div class="team-name-compact">{{ team1_name }}</div>
+                        <div class="score-value-compact" id="team1-score">{{ team1_score }}</div>
+                        <div class="progress-indicator" id="team1-progress">{{ team1_answered }}/{{ questions_per_team }}</div>
+                    </div>
+                    <div class="vs-indicator">
+                        <span class="vs-text">VS</span>
+                    </div>
+                    <div class="team-score-compact {{ 'active' if current_team_name == team2_name else '' }}" id="team2-card">
+                        <div class="team-name-compact">{{ team2_name }}</div>
+                        <div class="score-value-compact" id="team2-score">{{ team2_score }}</div>
+                        <div class="progress-indicator" id="team2-progress">{{ team2_answered }}/{{ questions_per_team }}</div>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Main Content with Sidebar -->
+    <div class="tournament-main-content">
+        <!-- Main Game Area -->
+        <div class="tournament-game-area">
+            {% if mode == 'teams' and not question %}
+                <!-- Category Selection Phase -->
+                <div class="category-selection-section">
+                    <div class="category-card">
+                        <h3 class="category-title">
+                            <i class="fas fa-tags text-primary me-2"></i>
+                            {{ current_team_name }}, Choose Your Category!
+                        </h3>
+                        <p class="category-subtitle">Select a category for your question - timer will start when you choose</p>
+
+                        <form id="category-form" method="POST" action="{{ url_for('select_category_post') }}">
+                            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                            <div class="category-dropdown-container">
+                                <select name="category_id" id="category-select" class="form-select category-dropdown" required>
+                                    <option value="" disabled selected>Choose a category...</option>
+                                    {% for category in categories %}
+                                    <option value="{{ category[0] }}">{{ category[1] }}</option>
+                                    {% endfor %}
+                                </select>
+                                <button type="submit" class="btn btn-primary category-submit-btn" onclick="startTimerOnSubmit()">
+                                    <i class="fas fa-play me-2"></i>Start Question
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            {% else %}
+                <!-- Question Phase -->
+                <!-- Question Section -->
+                <div class="question-section">
+                    <div class="question-card">
+                        <h2 class="question-text" id="question-text">
+                            {{ question[1] }}
+                        </h2>
+                    </div>
+                </div>
+
+                <!-- Answer Options Grid -->
+                <div class="options-section">
+                    <div class="options-grid">
+                        <button class="option-btn" data-option="0" id="option-0">
+                            <div class="option-letter">A</div>
+                            <div class="option-text">{{ question[2] }}</div>
+                        </button>
+                        <button class="option-btn" data-option="1" id="option-1">
+                            <div class="option-letter">B</div>
+                            <div class="option-text">{{ question[3] }}</div>
+                        </button>
+                        <button class="option-btn" data-option="2" id="option-2">
+                            <div class="option-letter">C</div>
+                            <div class="option-text">{{ question[4] }}</div>
+                        </button>
+                        <button class="option-btn" data-option="3" id="option-3">
+                            <div class="option-letter">D</div>
+                            <div class="option-text">{{ question[5] }}</div>
+                        </button>
+                    </div>
+                </div>
+            {% endif %}
+
+            <!-- Lifelines and Controls -->
+            <div class="controls-section">
+                <!-- Lifelines -->
+                <div class="lifelines-row">
+                    <button class="lifeline-btn" id="phone-lifeline">
+                        <i class="fas fa-phone"></i>
+                        <span class="lifeline-text">Phone a Friend</span>
+                    </button>
+                    <button class="lifeline-btn" id="fifty-lifeline">
+                        <i class="fas fa-percent"></i>
+                        <span class="lifeline-text">50-50</span>
+                    </button>
+                </div>
+
+                <!-- Game Controls -->
+                <div class="game-controls-row">
+                    <button class="btn btn-primary btn-lg" id="next-question">
+                        <i class="fas fa-forward me-2"></i>Next Question
+                    </button>
+                    <a href="{{ url_for('end_tournament') }}" class="btn btn-danger btn-lg">
+                        <i class="fas fa-stop me-2"></i>End Tournament
+                    </a>
+                </div>
+            </div>
+
+            <!-- Current Turn Indicator (Teams Mode) -->
+            {% if mode == 'teams' %}
+            <div class="current-turn-indicator">
+                <div class="turn-badge">
+                    <i class="fas fa-arrow-right me-2"></i>
+                    <span>Current Turn: </span>
+                    <span id="current-team" class="current-team-name">{{ current_team_name }}</span>
+                </div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Points Ladder Sidebar (Individual Mode Only) -->
+        {% if mode == 'individual' %}
+        <div class="points-ladder-sidebar">
+            <div class="sidebar-content">
+                <h4 class="ladder-title">
+                    <i class="fas fa-trophy text-warning me-2"></i>Points Ladder
+                </h4>
+                <div class="points-ladder-vertical">
+                    {% set levels = ['Start', '10', '20', '40', '50', '70', '90', '100 🏅', '120', '140', '150 🏆', '170', '190', '200 🏆🏆'] %}
+                    {% for level in levels %}
+                    <div class="point-step {{ 'active' if loop.index0 == question_count else '' }}" data-step="{{ loop.index0 }}">
+                        <div class="step-connector {{ 'completed' if loop.index0 < question_count else '' }}"></div>
+                        <div class="step-content">
+                            <div class="step-number">{{ loop.index }}</div>
+                            <div class="step-points">{{ level }}</div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <div class="sidebar-footer">
+                    <div class="alert alert-info theme-bg-glass border-0 theme-text-primary">
+                        <i class="fas fa-info-circle me-2"></i>
+                        <small>Reach higher points for bigger rewards!</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Hidden form for answer submission -->
+<form id="answer-form" method="POST" style="display: none;">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+    <input type="hidden" name="answer" id="answer-input">
+</form>
+
+<style>
+/* Tournament Container */
+.tournament-container {
+    min-height: 100vh;
+    background: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+}
+
+/* Header Bar */
+.tournament-header {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+    z-index: 100;
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.header-logo {
+    height: 50px;
+    width: auto;
+}
+
+.header-title h1 {
+    font-size: 1.5rem;
+    margin: 0;
+    color: var(--primary-text);
+}
+
+.question-counter {
+    margin-top: 0.25rem;
+}
+
+.header-timer {
+    flex: 0 0 auto;
+}
+
+.countdown-circle-small {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: conic-gradient(from 0deg, #4ade80, #22c55e, #16a34a, #15803d);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    animation: rotate 2s linear infinite;
+}
+
+.countdown-circle-small .timer-number {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: white;
+}
+
+.countdown-circle-small .timer-label {
+    font-size: 0.6rem;
+    color: white;
+    opacity: 0.9;
+}
+
+.header-scores {
+    display: flex;
+    align-items: center;
+}
+
+/* Score Displays */
+.score-display {
+    text-align: center;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+}
+
+.score-label {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.score-value {
+    font-size: 1.8rem;
+    font-weight: 900;
+    color: var(--primary-accent);
+}
+
+/* Teams Score Compact */
+.teams-score-compact {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.team-score-compact {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 10px;
+    padding: 0.75rem 1rem;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+
+.team-score-compact.active {
+    border-color: var(--primary-accent);
+    box-shadow: 0 0 15px rgba(79, 140, 255, 0.3);
+    transform: scale(1.05);
+}
+
+.team-name-compact {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+}
+
+.score-value-compact {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--primary-accent);
+}
+
+.progress-indicator {
+    font-size: 0.75rem;
+    color: var(--text-secondary);
+    margin-top: 0.25rem;
+    font-weight: 600;
+    opacity: 0.8;
+}
+
+.vs-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 1rem;
+}
+
+.vs-text {
+    background: var(--warning);
+    color: #000;
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+/* Main Content */
+.tournament-main-content {
+    flex: 1;
+    display: flex;
+    max-width: 1400px;
+    margin: 0 auto;
+    width: 100%;
+    min-height: calc(100vh - 120px); /* Account for header */
+    padding-top: 120px; /* Account for fixed header */
+}
+
+.tournament-game-area {
+    flex: 1;
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.points-ladder-sidebar {
+    width: 300px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border-left: 1px solid var(--glass-border);
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar-content {
+    padding: 2rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.sidebar-footer {
+    margin-top: auto;
+    padding-top: 1rem;
+}
+
+/* Question Section */
+.question-section {
+    margin-bottom: 2rem;
+}
+
+.question-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: slideInFromTop 0.8s ease-out;
+}
+
+.question-text {
+    color: var(--primary-text);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    line-height: 1.4;
+    margin: 0;
+}
+
+/* Options Section */
+.options-section {
+    margin-bottom: 2rem;
+}
+
+.options-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.option-btn {
+    background: var(--info-gradient);
+    border: none;
+    border-radius: 15px;
+    padding: 1.25rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #333;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    position: relative;
+    overflow: hidden;
+    min-height: 70px;
+    width: 100%;
+}
+
+.option-btn:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 8px 25px rgba(72, 202, 228, 0.3);
+}
+
+.option-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+.option-btn.correct {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+    color: white;
+    animation: correctPulse 0.6s ease;
+}
+
+.option-btn.incorrect {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: white;
+    opacity: 0.7;
+}
+
+.option-btn.disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none !important;
+}
+
+.option-letter {
+    background: rgba(255, 255, 255, 0.2);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 900;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.option-text {
+    text-align: left;
+    flex: 1;
+    line-height: 1.3;
+}
+
+/* Controls Section */
+.controls-section {
+    margin-bottom: 2rem;
+}
+
+.lifelines-row {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    justify-content: center;
+}
+
+.lifeline-btn {
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    color: var(--primary-text);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-weight: 600;
+    flex: 1;
+    max-width: 200px;
+    justify-content: center;
+}
+
+.lifeline-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.lifeline-btn.used {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.lifeline-btn.used::after {
+    content: '✓';
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--success);
+    color: white;
+    border-radius: 50%;
+    width: 20px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.8rem;
+}
+
+.lifeline-text {
+    font-size: 0.9rem;
+}
+
+.game-controls-row {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+}
+
+/* Points Ladder Section */
+.points-ladder-section {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--glass-border);
+    border-radius: 15px;
+}
+
+.ladder-title {
+    color: var(--primary-text);
+    text-align: center;
+    margin-bottom: 1rem;
+    font-size: 1.2rem;
+}
+
+.points-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+    gap: 0.5rem;
+}
+
+.point-item {
+    background: var(--muted-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 8px;
+    padding: 0.5rem;
+    text-align: center;
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.point-item.active {
+    background: var(--primary-accent);
+    color: white;
+    transform: scale(1.1);
+    box-shadow: 0 3px 10px rgba(79, 140, 255, 0.3);
+}
+
+/* Vertical Points Ladder */
+.points-ladder-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    position: relative;
+}
+
+.point-step {
+    display: flex;
+    align-items: center;
+    position: relative;
+    opacity: 0.6;
+    transition: all 0.3s ease;
+}
+
+.point-step.active {
+    opacity: 1;
+    transform: scale(1.05);
+}
+
+.point-step.completed {
+    opacity: 0.8;
+}
+
+.step-connector {
+    width: 3px;
+    height: 40px;
+    background: var(--border-color);
+    margin-right: 1rem;
+    border-radius: 2px;
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.step-connector.completed {
+    background: var(--success);
+    box-shadow: 0 0 8px rgba(34, 197, 94, 0.5);
+}
+
+.step-connector::before {
+    content: '';
+    position: absolute;
+    top: -6px;
+    left: -4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--border-color);
+    border: 2px solid var(--surface-bg);
+    transition: all 0.3s ease;
+}
+
+.point-step.active .step-connector::before {
+    background: var(--primary-accent);
+    box-shadow: 0 0 12px rgba(79, 140, 255, 0.6);
+}
+
+.step-connector.completed::before {
+    background: var(--success);
+    box-shadow: 0 0 12px rgba(34, 197, 94, 0.6);
+}
+
+.step-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: var(--muted-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: 12px;
+    padding: 0.75rem 1rem;
+    flex: 1;
+    transition: all 0.3s ease;
+}
+
+.point-step.active .step-content {
+    background: var(--primary-accent);
+    color: white;
+    border-color: var(--primary-accent);
+    transform: translateX(5px);
+    box-shadow: 0 4px 15px rgba(79, 140, 255, 0.3);
+}
+
+.step-number {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    background: var(--surface-bg);
+    border: 1px solid var(--border-color);
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    margin-right: 0.75rem;
+}
+
+.point-step.active .step-number {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-color: rgba(255, 255, 255, 0.3);
+}
+
+.step-points {
+    font-weight: 700;
+    font-size: 1rem;
+    color: var(--text-secondary);
+}
+
+.point-step.active .step-points {
+    color: white;
+}
+
+/* Special styling for the first step (Start) */
+.point-step:first-child .step-connector {
+    background: linear-gradient(to bottom, transparent 0%, var(--border-color) 50%);
+}
+
+.point-step:first-child .step-connector::before {
+    background: var(--warning);
+}
+
+.point-step:first-child.completed .step-connector::before {
+    background: var(--success);
+}
+
+/* Category Selection */
+.category-selection-section {
+    margin-bottom: 2rem;
+}
+
+.category-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    animation: slideInFromTop 0.8s ease-out;
+}
+
+.category-title {
+    color: var(--primary-text);
+    font-size: 1.8rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 0.5rem;
+}
+
+.category-subtitle {
+    color: var(--text-secondary);
+    text-align: center;
+    font-size: 1.1rem;
+    margin-bottom: 2rem;
+}
+
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.category-btn {
+    background: var(--info-gradient);
+    border: none;
+    border-radius: 15px;
+    padding: 1rem 1.5rem;
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #333;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    min-height: 60px;
+}
+
+.category-btn:hover {
+    transform: translateY(-2px) scale(1.02);
+    box-shadow: 0 8px 25px rgba(72, 202, 228, 0.3);
+}
+
+.category-btn:active {
+    transform: translateY(0) scale(0.98);
+}
+
+/* Current Turn Indicator */
+.current-turn-indicator {
+    margin-top: 1rem;
+    text-align: center;
+}
+
+.turn-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--glass-bg);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    border-radius: 25px;
+    padding: 0.75rem 1.5rem;
+    color: var(--primary-text);
+    font-weight: 600;
+}
+
+.current-team-name {
+    color: var(--primary-accent);
+    font-weight: 700;
+}
+
+/* Animations */
+@keyframes correctPulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+    100% { transform: scale(1); }
+}
+
+@keyframes rotate {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+@keyframes slideInFromTop {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .points-ladder-sidebar {
+        width: 250px;
+    }
+
+    .sidebar-content {
+        padding: 1.5rem 1rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .tournament-header {
+        padding: 1rem;
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .header-left {
+        flex-direction: column;
+        gap: 0.5rem;
+        text-align: center;
+    }
+
+    .header-timer {
+        order: -1;
+    }
+
+    .teams-score-compact {
+        flex-direction: column;
+        gap: 0.5rem;
+    }
+
+    .tournament-main-content {
+        flex-direction: column;
+    }
+
+    .points-ladder-sidebar {
+        width: 100%;
+        border-left: none;
+        border-top: 1px solid var(--glass-border);
+        order: -1; /* Move sidebar above game area on mobile */
+    }
+
+    .options-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .lifelines-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .lifeline-btn {
+        max-width: 250px;
+    }
+
+    .game-controls-row {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .points-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.25rem;
+    }
+
+    .point-item {
+        padding: 0.25rem;
+        font-size: 0.8rem;
+    }
+
+    .question-text {
+        font-size: 1.4rem;
+    }
+
+    .option-btn {
+        padding: 1rem;
+        font-size: 1rem;
+        min-height: 60px;
+    }
+}
+
+@media (max-width: 480px) {
+    .tournament-game-area {
+        padding: 1rem;
+    }
+
+    .question-card {
+        padding: 1.5rem;
+    }
+
+    .points-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .points-ladder-sidebar {
+        order: 1; /* Move back below on very small screens */
+    }
+}
+</style>
+
+<script>
+// Tournament Game Logic
+document.addEventListener('DOMContentLoaded', function() {
+    let timer = 30;
+    let timerInterval;
+    let answersLocked = false;
+    let selectedAnswerIndex = -1;
+    let isAnswerCorrect = false;
+
+    // Get data from HTML data attributes
+    const tournamentContainer = document.querySelector('.tournament-container');
+    const mode = tournamentContainer.dataset.mode || 'individual';
+    const correctOption = (parseInt(tournamentContainer.dataset.correctOption) || 1) - 1; // Convert to 0-based index, default to 1
+    const team1Name = tournamentContainer.dataset.team1 || '';
+    const team2Name = tournamentContainer.dataset.team2 || '';
+    const currentTeam = tournamentContainer.dataset.currentTeam || '';
+
+    // Initialize timer
+    function startTimer() {
+        clearInterval(timerInterval);
+        timer = 30;
+        updateTimerDisplay();
+
+        timerInterval = setInterval(() => {
+            timer--;
+            updateTimerDisplay();
+
+            if (timer <= 0) {
+                clearInterval(timerInterval);
+                timeUp();
+            }
+        }, 1000);
+    }
+
+    function updateTimerDisplay() {
+        const timerNumber = document.getElementById('timer-number');
+        const percentage = (timer / 30) * 100;
+        const countdownCircle = document.getElementById('countdown-circle');
+
+        timerNumber.textContent = timer;
+
+        // Update circle color based on time remaining
+        if (timer > 20) {
+            countdownCircle.style.background = 'conic-gradient(from 0deg, #4ade80, #22c55e, #16a34a, #15803d)';
+        } else if (timer > 10) {
+            countdownCircle.style.background = 'conic-gradient(from 0deg, #fbbf24, #f59e0b, #d97706, #b45309)';
+        } else {
+            countdownCircle.style.background = 'conic-gradient(from 0deg, #f87171, #ef4444, #dc2626, #b91c1c)';
+        }
+    }
+
+    function timeUp() {
+        // Just show alert, don't lock answers - allow user to still answer
+        alert('Time is over! You can still select an answer or click Next Question to continue.');
+    }
+
+    // Answer handling
+    function lockAnswers() {
+        answersLocked = true;
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(btn => {
+            btn.classList.add('disabled');
+            btn.disabled = true;
+        });
+    }
+
+    function unlockAnswers() {
+        answersLocked = false;
+        const buttons = document.querySelectorAll('.option-btn');
+        buttons.forEach(btn => {
+            btn.classList.remove('disabled', 'correct', 'incorrect');
+            btn.disabled = false;
+        });
+    }
+
+    // Points ladder values (corresponding to step indices)
+    const ladderPoints = ['Start', '10', '20', '40', '50', '70', '90', '100', '120', '140', '150', '170', '190', '200'];
+
+    // Answer button clicks
+    document.querySelectorAll('.option-btn').forEach((btn, index) => {
+        btn.addEventListener('click', function() {
+            if (answersLocked) return;
+
+            clearInterval(timerInterval);
+            lockAnswers();
+
+            // Check if this is the correct answer
+            const isCorrect = index === correctOption;
+
+            // Store the answer for later submission
+            selectedAnswerIndex = index;
+            isAnswerCorrect = isCorrect;
+
+            // Highlight selected answer
+            if (isCorrect) {
+                this.classList.add('correct');
+
+                // Update scores based on mode
+                if (mode === 'individual') {
+                    // Update individual score and ladder (single step increment)
+                    const scoreElement = document.getElementById('current-score');
+                    if (scoreElement) {
+                        const currentStep = parseInt(scoreElement.dataset.step || '0') || 0;
+                        const newStep = Math.min(currentStep + 1, ladderPoints.length - 1);
+                        const newScore = ladderPoints[newStep];
+
+                        scoreElement.textContent = newScore;
+                        scoreElement.dataset.step = newStep;
+
+                        // Update points ladder to show current step
+                        updatePointsLadder(newStep);
+                    }
+                } else {
+                    // Update team scores (keep as simple count for teams)
+                    if (currentTeam === team1Name) {
+                        const team1ScoreElement = document.getElementById('team1-score');
+                        if (team1ScoreElement) {
+                            const currentScore = parseInt(team1ScoreElement.textContent || '0') || 0;
+                            team1ScoreElement.textContent = currentScore + 1;
+                        }
+                    } else if (currentTeam === team2Name) {
+                        const team2ScoreElement = document.getElementById('team2-score');
+                        if (team2ScoreElement) {
+                            const currentScore = parseInt(team2ScoreElement.textContent || '0') || 0;
+                            team2ScoreElement.textContent = currentScore + 1;
+                        }
+                    }
+                }
+
+                // Enable the Next Question button for correct answers
+                const nextBtn = document.getElementById('next-question');
+                if (nextBtn) {
+                    nextBtn.disabled = false;
+                    nextBtn.style.opacity = '1';
+                }
+            } else {
+                this.classList.add('incorrect');
+                // Also highlight the correct answer
+                const correctBtn = document.querySelector(`.option-btn[data-option="${correctOption}"]`);
+                if (correctBtn) {
+                    correctBtn.classList.add('correct');
+                }
+
+                // In individual mode, wrong answer ends the tournament
+                if (mode === 'individual') {
+                    // Show wrong answer for a moment, then redirect to end tournament
+                    setTimeout(() => {
+                        window.location.href = '/end_tournament';
+                    }, 2000); // 2 seconds to show the wrong answer
+                } else {
+                    // In teams mode, enable next question button
+                    const nextBtn = document.getElementById('next-question');
+                    if (nextBtn) {
+                        nextBtn.disabled = false;
+                        nextBtn.style.opacity = '1';
+                    }
+                }
+            }
+        });
+    });
+
+    // Function to update points ladder
+    function updatePointsLadder(score) {
+        // Clear all active classes first
+        const allSteps = document.querySelectorAll('.point-step');
+        allSteps.forEach(step => {
+            step.classList.remove('active');
+            step.classList.remove('completed');
+        });
+
+        // Add active class to current step based on score
+        const currentStepIndex = Math.min(score, 13); // Max 14 steps (0-13)
+        const currentStep = document.querySelector(`.point-step[data-step="${currentStepIndex}"]`);
+        if (currentStep) {
+            currentStep.classList.add('active');
+        }
+
+        // Mark completed steps
+        for (let i = 0; i < currentStepIndex; i++) {
+            const completedStep = document.querySelector(`.point-step[data-step="${i}"]`);
+            if (completedStep) {
+                completedStep.classList.add('completed');
+            }
+        }
+    }
+
+    // Lifeline buttons
+    document.getElementById('phone-lifeline').addEventListener('click', function() {
+        if (!this.classList.contains('used')) {
+            this.classList.add('used');
+            alert('Your friend suggests: "Trust your instincts, but double-check option C!"');
+        }
+    });
+
+    document.getElementById('fifty-lifeline').addEventListener('click', function() {
+        if (!this.classList.contains('used')) {
+            this.classList.add('used');
+            // Hide two wrong answers (client-side simulation)
+            const buttons = document.querySelectorAll('.option-btn:not(.correct):not(.incorrect)');
+            const toHide = Array.from(buttons).sort(() => 0.5 - Math.random()).slice(0, 2);
+            toHide.forEach(btn => {
+                btn.style.opacity = '0.3';
+                btn.disabled = true;
+            });
+        }
+    });
+
+    // Next question button
+    document.getElementById('next-question').addEventListener('click', function() {
+        // Submit the stored answer
+        document.getElementById('answer-input').value = selectedAnswerIndex;
+        document.getElementById('answer-form').submit();
+    });
+
+    // Initialize game
+    startTimer();
+    unlockAnswers();
+
+    // Highlight current team in teams mode
+    if (mode === 'teams') {
+        if (currentTeam === team1Name) {
+            document.getElementById('team1-card').classList.add('active');
+        } else {
+            document.getElementById('team2-card').classList.add('active');
+        }
+    }
+
+    // Category selection function
+    function selectCategory(categoryId, categoryName) {
+        // Redirect to category selection route
+        window.location.href = `/select_category/${categoryId}`;
+    }
+
+    // Start timer when submitting category form
+    function startTimerOnSubmit() {
+        // Timer will start when the page loads with the question
+        // This is just a placeholder to indicate the timer starts on form submission
+    }
+
+    // Update points ladder for individual mode - this will be handled by the answer click handler
+    // Initial ladder state is set by the template
+});
+</script>
+{% endblock %}

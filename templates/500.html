@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block title %}Internal Server Error - Who Wants to Be a Millionaire{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card text-center">
+            <div class="card-body">
+                <i class="fas fa-exclamation-triangle fa-5x text-danger mb-4"></i>
+                <h1 class="card-title">500 - Internal Server Error</h1>
+                <p class="card-text">Something went wrong on our end. Please try again later.</p>
+                <a href="{{ url_for('main_menu') }}" class="btn btn-primary">Go to Main Menu</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

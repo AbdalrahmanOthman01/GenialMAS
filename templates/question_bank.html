@@ -1,0 +1,425 @@
+{% extends "base.html" %}
+
+{% block title %}Question Bank - Who Wants to Be a Millionaire{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Enhanced contrast for better visibility in both themes */
+.question-bank-enhanced {
+    color: var(--primary-text) !important;
+}
+
+.question-bank-enhanced .card {
+    background: var(--surface-bg) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.question-bank-enhanced .card-header {
+    background: var(--muted-bg) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.question-bank-enhanced .card-title {
+    color: var(--primary-text) !important;
+    font-weight: 600 !important;
+}
+
+.question-bank-enhanced .form-label {
+    color: var(--primary-text) !important;
+    font-weight: 500 !important;
+}
+
+.question-bank-enhanced .form-control,
+.question-bank-enhanced .form-select {
+    background: var(--surface-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--primary-text) !important;
+}
+
+.question-bank-enhanced .form-control:focus,
+.question-bank-enhanced .form-select:focus {
+    background: var(--surface-bg) !important;
+    border-color: var(--primary-accent) !important;
+    color: var(--primary-text) !important;
+}
+
+.question-bank-enhanced .table {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+}
+
+.question-bank-enhanced .table th {
+    background: var(--muted-bg) !important;
+    color: var(--primary-text) !important;
+    border-color: var(--border-color) !important;
+    font-weight: 600 !important;
+}
+
+.question-bank-enhanced .table td {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+    border-color: var(--border-color) !important;
+}
+
+.question-bank-enhanced .table-striped tbody tr:nth-of-type(odd) {
+    background: var(--muted-bg) !important;
+}
+
+.question-bank-enhanced .text-muted {
+    color: var(--muted-text) !important;
+}
+
+.question-bank-enhanced .btn {
+    font-weight: 500 !important;
+}
+
+.question-bank-enhanced h5 {
+    color: var(--primary-text) !important;
+    font-weight: 600 !important;
+    margin-bottom: 1rem !important;
+}
+
+.question-bank-enhanced small {
+    color: var(--muted-text) !important;
+    font-size: 0.875rem !important;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="question-bank-enhanced">
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title mb-0"><i class="fas fa-question-circle"></i> Question Bank Management</h3>
+            </div>
+            <div class="card-body">
+                <!-- Add Category Form -->
+                <div class="mb-4">
+                    <h5>Add New Category</h5>
+                    <form method="POST" class="row g-3">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                        <div class="col-md-8">
+                            {{ category_form.category_name(class="form-control") }}
+                        </div>
+                        <div class="col-md-4">
+                            <button type="submit" name="add_category" class="btn btn-success">
+                                <i class="fas fa-plus"></i> Add Category
+                            </button>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Add Question Form -->
+                <div class="mb-4">
+                    <h5>Add New Question</h5>
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        <div class="row g-3">
+                            <div class="col-12">
+                                {{ form.question.label }}
+                                {{ form.question(class="form-control") }}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.option1.label }}
+                                {{ form.option1(class="form-control") }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.option2.label }}
+                                {{ form.option2(class="form-control") }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.option3.label }}
+                                {{ form.option3(class="form-control") }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.option4.label }}
+                                {{ form.option4(class="form-control") }}
+                            </div>
+
+                            <div class="col-md-6">
+                                {{ form.correct_option.label }}
+                                {{ form.correct_option(class="form-select") }}
+                            </div>
+                            <div class="col-md-6">
+                                {{ form.category_id.label }}
+                                {{ form.category_id(class="form-select") }}
+                            </div>
+
+                            <div class="col-12">
+                                <button type="submit" name="add_question" class="btn btn-primary">
+                                    <i class="fas fa-plus"></i> Add Question
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Questions Table -->
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Question</th>
+                                <th>Options</th>
+                                <th>Correct</th>
+                                <th>Category</th>
+                                <th>Added By</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for question in questions %}
+                            <tr data-question-id="{{ question[0] }}">
+                                <td>{{ question[0] }}</td>
+                                <td>
+                                    <div class="question-display">{{ question[1][:50] }}{% if question[1]|length > 50 %}...{% endif %}</div>
+                                    <textarea class="form-control question-input d-none" rows="2">{{ question[1] }}</textarea>
+                                </td>
+                                <td>
+                                    <div class="options-display">
+                                        <small>
+                                            1: {{ question[2] }}<br>
+                                            2: {{ question[3] }}<br>
+                                            3: {{ question[4] }}<br>
+                                            4: {{ question[5] }}
+                                        </small>
+                                    </div>
+                                    <div class="options-input d-none">
+                                        <input type="text" class="form-control mb-1" placeholder="Option 1" value="{{ question[2] }}">
+                                        <input type="text" class="form-control mb-1" placeholder="Option 2" value="{{ question[3] }}">
+                                        <input type="text" class="form-control mb-1" placeholder="Option 3" value="{{ question[4] }}">
+                                        <input type="text" class="form-control mb-1" placeholder="Option 4" value="{{ question[5] }}">
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="correct-display">{{ question[6] }}</div>
+                                    <select class="form-select correct-input d-none">
+                                        <option value="1" {% if question[6] == 1 %}selected{% endif %}>1</option>
+                                        <option value="2" {% if question[6] == 2 %}selected{% endif %}>2</option>
+                                        <option value="3" {% if question[6] == 3 %}selected{% endif %}>3</option>
+                                        <option value="4" {% if question[6] == 4 %}selected{% endif %}>4</option>
+                                    </select>
+                                </td>
+                                <td>
+                                    <div class="category-display">{{ question[7] }}</div>
+                                    <select class="form-select category-input d-none">
+                                        {% for cat in categories %}
+                                        <option value="{{ cat[0] }}" {% if cat[0] == question[9] %}selected{% endif %}>{{ cat[1] }}</option>
+                                        {% endfor %}
+                                    </select>
+                                </td>
+                                <td>{{ question[8] }}</td>
+                                <td>
+                                    <button class="btn btn-warning btn-sm edit-btn me-2" onclick="startEditQuestion({{ question[0] }})">
+                                        <i class="fas fa-edit"></i> Edit
+                                    </button>
+                                    <button class="btn btn-success btn-sm save-btn d-none me-2" onclick="saveQuestion({{ question[0] }})">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm cancel-btn d-none me-2" onclick="cancelEditQuestion({{ question[0] }})">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <form method="POST" action="{{ url_for('delete_question', question_id=question[0]) }}" class="d-inline">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                        <button type="submit" class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Are you sure you want to delete this question?')">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if not questions %}
+                <div class="text-center text-muted">
+                    <i class="fas fa-info-circle fa-3x mb-3"></i>
+                    <p>No questions available. Add some questions to get started!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+</div>
+</div>
+</div>
+
+<script>
+// Question editing functionality
+function startEditQuestion(questionId) {
+    const row = document.querySelector(`tr[data-question-id="${questionId}"]`);
+    const displays = row.querySelectorAll('.question-display, .options-display, .correct-display, .category-display');
+    const inputs = row.querySelectorAll('.question-input, .options-input, .correct-input, .category-input');
+    const editBtn = row.querySelector('.edit-btn');
+    const saveBtn = row.querySelector('.save-btn');
+    const cancelBtn = row.querySelector('.cancel-btn');
+
+    // Store original values for cancel functionality
+    const questionInput = row.querySelector('.question-input');
+    const optionInputs = row.querySelectorAll('.options-input input');
+    const correctInput = row.querySelector('.correct-input');
+    const categoryInput = row.querySelector('.category-input');
+
+    questionInput.dataset.originalValue = questionInput.value;
+    optionInputs.forEach((input, index) => {
+        input.dataset.originalValue = input.value;
+    });
+    correctInput.dataset.originalValue = correctInput.value;
+    categoryInput.dataset.originalValue = categoryInput.value;
+
+    // Show inputs, hide displays
+    displays.forEach(display => display.classList.add('d-none'));
+    inputs.forEach(input => input.classList.remove('d-none'));
+
+    // Show save/cancel buttons, hide edit button
+    editBtn.classList.add('d-none');
+    saveBtn.classList.remove('d-none');
+    cancelBtn.classList.remove('d-none');
+}
+
+function saveQuestion(questionId) {
+    const row = document.querySelector(`tr[data-question-id="${questionId}"]`);
+    const questionInput = row.querySelector('.question-input');
+    const optionInputs = row.querySelectorAll('.options-input input');
+    const correctInput = row.querySelector('.correct-input');
+    const categoryInput = row.querySelector('.category-input');
+
+    const questionData = {
+        question: questionInput.value.trim(),
+        option1: optionInputs[0].value.trim(),
+        option2: optionInputs[1].value.trim(),
+        option3: optionInputs[2].value.trim(),
+        option4: optionInputs[3].value.trim(),
+        correct_option: parseInt(correctInput.value),
+        category_id: parseInt(categoryInput.value)
+    };
+
+    // Validate data
+    if (!questionData.question || !questionData.option1 || !questionData.option2 ||
+        !questionData.option3 || !questionData.option4) {
+        showAlert('All fields are required!', 'error');
+        return;
+    }
+
+    // Send AJAX request to update question
+    fetch(`/update_question/${questionId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('input[name="csrf_token"]').value
+        },
+        body: JSON.stringify(questionData)
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update display values
+            const displays = row.querySelectorAll('.question-display, .options-display, .correct-display, .category-display');
+            const inputs = row.querySelectorAll('.question-input, .options-input, .correct-input, .category-input');
+
+            // Update question display
+            const questionDisplay = row.querySelector('.question-display');
+            questionDisplay.textContent = questionData.question.length > 50 ?
+                questionData.question.substring(0, 50) + '...' : questionData.question;
+
+            // Update options display
+            const optionsDisplay = row.querySelector('.options-display small');
+            optionsDisplay.innerHTML = `
+                1: ${questionData.option1}<br>
+                2: ${questionData.option2}<br>
+                3: ${questionData.option3}<br>
+                4: ${questionData.option4}
+            `;
+
+            // Update correct display
+            const correctDisplay = row.querySelector('.correct-display');
+            correctDisplay.textContent = questionData.correct_option;
+
+            // Update category display (find category name)
+            const categoryDisplay = row.querySelector('.category-display');
+            const categoryOption = row.querySelector(`.category-input option[value="${questionData.category_id}"]`);
+            categoryDisplay.textContent = categoryOption ? categoryOption.textContent : 'Unknown';
+
+            // Hide inputs, show displays
+            displays.forEach(display => display.classList.remove('d-none'));
+            inputs.forEach(input => input.classList.add('d-none'));
+
+            // Reset buttons
+            const editBtn = row.querySelector('.edit-btn');
+            const saveBtn = row.querySelector('.save-btn');
+            const cancelBtn = row.querySelector('.cancel-btn');
+
+            editBtn.classList.remove('d-none');
+            saveBtn.classList.add('d-none');
+            cancelBtn.classList.add('d-none');
+
+            // Show success message
+            showAlert('Question updated successfully!', 'success');
+        } else {
+            showAlert('Failed to update question: ' + (data.message || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating question:', error);
+        showAlert('An error occurred while updating the question.', 'error');
+    });
+}
+
+function cancelEditQuestion(questionId) {
+    const row = document.querySelector(`tr[data-question-id="${questionId}"]`);
+    const displays = row.querySelectorAll('.question-display, .options-display, .correct-display, .category-display');
+    const inputs = row.querySelectorAll('.question-input, .options-input, .correct-input, .category-input');
+    const editBtn = row.querySelector('.edit-btn');
+    const saveBtn = row.querySelector('.save-btn');
+    const cancelBtn = row.querySelector('.cancel-btn');
+
+    // Restore original values
+    const questionInput = row.querySelector('.question-input');
+    const optionInputs = row.querySelectorAll('.options-input input');
+    const correctInput = row.querySelector('.correct-input');
+    const categoryInput = row.querySelector('.category-input');
+
+    questionInput.value = questionInput.dataset.originalValue;
+    optionInputs.forEach((input, index) => {
+        input.value = input.dataset.originalValue;
+    });
+    correctInput.value = correctInput.dataset.originalValue;
+    categoryInput.value = categoryInput.dataset.originalValue;
+
+    // Hide inputs, show displays
+    displays.forEach(display => display.classList.remove('d-none'));
+    inputs.forEach(input => input.classList.add('d-none'));
+
+    // Reset buttons
+    editBtn.classList.remove('d-none');
+    saveBtn.classList.add('d-none');
+    cancelBtn.classList.add('d-none');
+}
+
+function showAlert(message, type) {
+    // Create alert element
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+
+    // Add to page
+    document.body.appendChild(alertDiv);
+
+    // Auto-remove after 3 seconds
+    setTimeout(() => {
+        if (alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 3000);
+}
+</script>
+{% endblock %}

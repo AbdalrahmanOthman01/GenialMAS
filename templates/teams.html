@@ -1,0 +1,344 @@
+{% extends "base.html" %}
+
+{% block title %}Teams - Who Wants to Be a Millionaire{% endblock %}
+
+{% block extra_head %}
+<style>
+/* Enhanced contrast for better visibility in both themes */
+.teams-enhanced {
+    color: var(--primary-text) !important;
+}
+
+.teams-enhanced .card {
+    background: var(--surface-bg) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.teams-enhanced .card-header {
+    background: var(--muted-bg) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+}
+
+.teams-enhanced .card-title {
+    color: var(--primary-text) !important;
+    font-weight: 600 !important;
+}
+
+.teams-enhanced .form-label {
+    color: var(--primary-text) !important;
+    font-weight: 500 !important;
+}
+
+.teams-enhanced .form-control,
+.teams-enhanced .form-select {
+    background: var(--surface-bg) !important;
+    border: 1px solid var(--border-color) !important;
+    color: var(--primary-text) !important;
+}
+
+.teams-enhanced .form-control:focus,
+.teams-enhanced .form-select:focus {
+    background: var(--surface-bg) !important;
+    border-color: var(--primary-accent) !important;
+    color: var(--primary-text) !important;
+}
+
+.teams-enhanced .form-check-label {
+    color: var(--primary-text) !important;
+    font-weight: 500 !important;
+}
+
+.teams-enhanced .table {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+}
+
+.teams-enhanced .table th {
+    background: var(--muted-bg) !important;
+    color: var(--primary-text) !important;
+    border-color: var(--border-color) !important;
+    font-weight: 600 !important;
+}
+
+.teams-enhanced .table td {
+    background: var(--surface-bg) !important;
+    color: var(--primary-text) !important;
+    border-color: var(--border-color) !important;
+}
+
+.teams-enhanced .table-striped tbody tr:nth-of-type(odd) {
+    background: var(--muted-bg) !important;
+}
+
+.teams-enhanced .badge {
+    color: #ffffff !important;
+    font-weight: 500 !important;
+}
+
+.teams-enhanced .badge.bg-primary {
+    background-color: var(--primary-accent) !important;
+}
+
+.teams-enhanced .badge.bg-info {
+    background-color: var(--secondary-accent) !important;
+}
+
+.teams-enhanced .text-muted {
+    color: var(--muted-text) !important;
+}
+
+.teams-enhanced .btn {
+    font-weight: 500 !important;
+}
+
+.teams-enhanced h5 {
+    color: var(--primary-text) !important;
+    font-weight: 600 !important;
+    margin-bottom: 1rem !important;
+}
+
+/* Compact score input styling */
+.teams-enhanced .score-input {
+    width: 80px !important;
+    padding: 0.25rem 0.5rem !important;
+    font-size: 0.875rem !important;
+    line-height: 1.2 !important;
+    height: auto !important;
+    border-radius: 4px !important;
+    text-align: center !important;
+}
+
+.teams-enhanced .score-display {
+    display: block;
+    text-align: center;
+    font-weight: 600;
+    min-width: 50px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="teams-enhanced">
+<div class="row">
+    <div class="col-12">
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title mb-0"><i class="fas fa-users"></i> Team Management</h3>
+            </div>
+            <div class="card-body">
+                <!-- Add Team Form -->
+                <div class="mb-4">
+                    <h5>Add New Team/Player</h5>
+                    <form method="POST">
+                        {{ form.hidden_tag() }}
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                {{ form.team_name.label }}
+                                {{ form.team_name(class="form-control") }}
+                            </div>
+                            <div class="col-md-3">
+                                {{ form.score.label }}
+                                {{ form.score(class="form-control") }}
+                            </div>
+                            <div class="col-md-3">
+                                <div class="form-check">
+                                    {{ form.is_team(class="form-check-input") }}
+                                    {{ form.is_team.label(class="form-check-label") }}
+                                </div>
+                            </div>
+                            <div class="col-12">
+                                {{ form.submit(class="btn btn-success") }}
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Teams Table -->
+                <div class="table-responsive">
+                    <table class="table table-striped">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Name</th>
+                                <th>Score</th>
+                                <th>Type</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for team in teams %}
+                            <tr data-team-id="{{ team[0] }}">
+                                <td>{{ team[0] }}</td>
+                                <td>{{ team[1] }}</td>
+                                <td>
+                                    <span class="score-display">{{ team[2] }}</span>
+                                    <input type="number" class="form-control score-input d-none" value="{{ team[2] }}" min="0">
+                                </td>
+                                <td>
+                                    <span class="badge bg-{{ 'primary' if team[3] else 'info' }}">
+                                        {{ 'Team' if team[3] else 'Individual' }}
+                                    </span>
+                                </td>
+                                <td>
+                                    <button class="btn btn-warning btn-sm edit-btn me-2" onclick="startEdit({{ team[0] }})">
+                                        <i class="fas fa-edit"></i> Edit Score
+                                    </button>
+                                    <button class="btn btn-success btn-sm save-btn d-none me-2" onclick="saveScore({{ team[0] }})">
+                                        <i class="fas fa-save"></i> Save
+                                    </button>
+                                    <button class="btn btn-secondary btn-sm cancel-btn d-none me-2" onclick="cancelEdit({{ team[0] }})">
+                                        <i class="fas fa-times"></i> Cancel
+                                    </button>
+                                    <form method="POST" action="{{ url_for('delete_team', team_id=team[0]) }}" class="d-inline">
+                                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
+                                        <button type="submit" class="btn btn-danger btn-sm"
+                                                onclick="return confirm('Are you sure you want to delete this team/player?')">
+                                            <i class="fas fa-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                {% if not teams %}
+                <div class="text-center text-muted">
+                    <i class="fas fa-users fa-3x mb-3"></i>
+                    <p>No teams or players available. Add some to get started!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+</div>
+</div>
+</div>
+
+<script>
+// Team score editing functionality
+function startEdit(teamId) {
+    const row = document.querySelector(`tr[data-team-id="${teamId}"]`);
+    const scoreDisplay = row.querySelector('.score-display');
+    const scoreInput = row.querySelector('.score-input');
+    const editBtn = row.querySelector('.edit-btn');
+    const saveBtn = row.querySelector('.save-btn');
+    const cancelBtn = row.querySelector('.cancel-btn');
+
+    // Store original value for cancel functionality
+    scoreInput.dataset.originalValue = scoreInput.value;
+
+    // Show input, hide display
+    scoreDisplay.classList.add('d-none');
+    scoreInput.classList.remove('d-none');
+
+    // Show save/cancel buttons, hide edit button
+    editBtn.classList.add('d-none');
+    saveBtn.classList.remove('d-none');
+    cancelBtn.classList.remove('d-none');
+
+    // Focus on input
+    scoreInput.focus();
+    scoreInput.select();
+}
+
+function saveScore(teamId) {
+    const row = document.querySelector(`tr[data-team-id="${teamId}"]`);
+    const scoreInput = row.querySelector('.score-input');
+    const newScore = parseInt(scoreInput.value) || 0;
+
+    // Send AJAX request to update score
+    fetch(`/update_team_score/${teamId}`, {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+            'X-CSRFToken': document.querySelector('input[name="csrf_token"]').value
+        },
+        body: JSON.stringify({ score: newScore })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update display
+            const scoreDisplay = row.querySelector('.score-display');
+            scoreDisplay.textContent = newScore;
+
+            // Hide input, show display
+            scoreDisplay.classList.remove('d-none');
+            scoreInput.classList.add('d-none');
+
+            // Reset buttons
+            const editBtn = row.querySelector('.edit-btn');
+            const saveBtn = row.querySelector('.save-btn');
+            const cancelBtn = row.querySelector('.cancel-btn');
+
+            editBtn.classList.remove('d-none');
+            saveBtn.classList.add('d-none');
+            cancelBtn.classList.add('d-none');
+
+            // Show success message
+            showAlert('Score updated successfully!', 'success');
+        } else {
+            showAlert('Failed to update score: ' + (data.message || 'Unknown error'), 'error');
+        }
+    })
+    .catch(error => {
+        console.error('Error updating score:', error);
+        showAlert('An error occurred while updating the score.', 'error');
+    });
+}
+
+function cancelEdit(teamId) {
+    const row = document.querySelector(`tr[data-team-id="${teamId}"]`);
+    const scoreDisplay = row.querySelector('.score-display');
+    const scoreInput = row.querySelector('.score-input');
+    const editBtn = row.querySelector('.edit-btn');
+    const saveBtn = row.querySelector('.save-btn');
+    const cancelBtn = row.querySelector('.cancel-btn');
+
+    // Restore original value
+    scoreInput.value = scoreInput.dataset.originalValue;
+
+    // Hide input, show display
+    scoreDisplay.classList.remove('d-none');
+    scoreInput.classList.add('d-none');
+
+    // Reset buttons
+    editBtn.classList.remove('d-none');
+    saveBtn.classList.add('d-none');
+    cancelBtn.classList.add('d-none');
+}
+
+function showAlert(message, type) {
+    // Create alert element
+    const alertDiv = document.createElement('div');
+    alertDiv.className = `alert alert-${type === 'success' ? 'success' : 'danger'} alert-dismissible fade show position-fixed`;
+    alertDiv.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+    alertDiv.innerHTML = `
+        ${message}
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    `;
+
+    // Add to page
+    document.body.appendChild(alertDiv);
+
+    // Auto-remove after 3 seconds
+    setTimeout(() => {
+        if (alertDiv.parentNode) {
+            alertDiv.remove();
+        }
+    }, 3000);
+}
+
+// Handle Enter key in score input
+document.addEventListener('keydown', function(e) {
+    if (e.target.classList.contains('score-input') && e.key === 'Enter') {
+        const teamId = e.target.closest('tr').dataset.teamId;
+        saveScore(teamId);
+    } else if (e.target.classList.contains('score-input') && e.key === 'Escape') {
+        const teamId = e.target.closest('tr').dataset.teamId;
+        cancelEdit(teamId);
+    }
+});
+</script>
+{% endblock %}

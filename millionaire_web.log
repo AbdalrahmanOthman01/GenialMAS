@@ -1,0 +1,126 @@
+2026-01-22 15:16:26,774 - root - INFO - Teams tournament started: team1=53, team2=54, questions_per_team=3, sequence=['53', '54', '53', '54', '53', '54']
+2026-01-22 15:16:26,775 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:26] "[32mPOST /team_selection HTTP/1.1[0m" 302 -
+2026-01-22 15:16:27,081 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:27,094 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:27] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:27,334 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:27] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:27,422 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:27] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:33,480 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:33] "[32mPOST /select_category_post HTTP/1.1[0m" 302 -
+2026-01-22 15:16:33,787 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:33,789 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:33] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:34,037 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:34] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:34,109 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:34] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:36,140 - root - INFO - Tournament route called, method=POST, mode=teams
+2026-01-22 15:16:36,140 - root - INFO - Tournament POST: selected_option=0, correct_option=1, is_correct=True, mode=teams
+2026-01-22 15:16:36,140 - root - INFO - Teams mode: current_team=53, team_questions_answered={'53': 0, '54': 0}
+2026-01-22 15:16:36,140 - root - INFO - After increment: team_questions_answered={'53': 1, '54': 0}
+2026-01-22 15:16:36,145 - root - INFO - Score updated: team_scores={'53': 1, '54': 0}
+2026-01-22 15:16:36,146 - root - INFO - Before advance: current_question_index=1, question_sequence=['53', '54', '53', '54', '53', '54']
+2026-01-22 15:16:36,146 - root - INFO - Switched to current_team=54
+2026-01-22 15:16:36,146 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:36] "[32mPOST /tournament HTTP/1.1[0m" 302 -
+2026-01-22 15:16:36,455 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:36,459 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:36] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:36,707 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:36] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:36,777 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:36] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:41,554 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:41] "[32mPOST /select_category_post HTTP/1.1[0m" 302 -
+2026-01-22 15:16:41,859 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:41,863 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:41] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:42,110 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:42] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:42,181 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:42] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:43,857 - root - INFO - Tournament route called, method=POST, mode=teams
+2026-01-22 15:16:43,857 - root - INFO - Tournament POST: selected_option=0, correct_option=1, is_correct=True, mode=teams
+2026-01-22 15:16:43,857 - root - INFO - Teams mode: current_team=54, team_questions_answered={'53': 1, '54': 0}
+2026-01-22 15:16:43,857 - root - INFO - After increment: team_questions_answered={'53': 1, '54': 1}
+2026-01-22 15:16:43,864 - root - INFO - Score updated: team_scores={'53': 1, '54': 1}
+2026-01-22 15:16:43,864 - root - INFO - Before advance: current_question_index=2, question_sequence=['53', '54', '53', '54', '53', '54']
+2026-01-22 15:16:43,864 - root - INFO - Switched to current_team=53
+2026-01-22 15:16:43,864 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:43] "[32mPOST /tournament HTTP/1.1[0m" 302 -
+2026-01-22 15:16:44,170 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:44,173 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:44] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:44,422 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:44] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:44,491 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:44] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:46,785 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:46] "[32mPOST /select_category_post HTTP/1.1[0m" 302 -
+2026-01-22 15:16:47,090 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:47,093 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:47] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:47,342 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:47] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:47,419 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:47] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:49,140 - root - INFO - Tournament route called, method=POST, mode=teams
+2026-01-22 15:16:49,140 - root - INFO - Tournament POST: selected_option=0, correct_option=1, is_correct=True, mode=teams
+2026-01-22 15:16:49,140 - root - INFO - Teams mode: current_team=53, team_questions_answered={'53': 1, '54': 1}
+2026-01-22 15:16:49,140 - root - INFO - After increment: team_questions_answered={'53': 2, '54': 1}
+2026-01-22 15:16:49,146 - root - INFO - Score updated: team_scores={'53': 2, '54': 1}
+2026-01-22 15:16:49,146 - root - INFO - Before advance: current_question_index=3, question_sequence=['53', '54', '53', '54', '53', '54']
+2026-01-22 15:16:49,146 - root - INFO - Switched to current_team=54
+2026-01-22 15:16:49,147 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:49] "[32mPOST /tournament HTTP/1.1[0m" 302 -
+2026-01-22 15:16:49,452 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:49,457 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:49] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:49,705 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:49] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:49,776 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:49] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:51,647 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:51] "[32mPOST /select_category_post HTTP/1.1[0m" 302 -
+2026-01-22 15:16:51,952 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:51,955 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:51] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:52,203 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:52] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:52,271 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:52] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:53,479 - root - INFO - Tournament route called, method=POST, mode=teams
+2026-01-22 15:16:53,480 - root - INFO - Tournament POST: selected_option=2, correct_option=1, is_correct=False, mode=teams
+2026-01-22 15:16:53,480 - root - INFO - Teams mode: current_team=54, team_questions_answered={'53': 2, '54': 1}
+2026-01-22 15:16:53,480 - root - INFO - After increment: team_questions_answered={'53': 2, '54': 2}
+2026-01-22 15:16:53,480 - root - INFO - Before advance: current_question_index=4, question_sequence=['53', '54', '53', '54', '53', '54']
+2026-01-22 15:16:53,480 - root - INFO - Switched to current_team=53
+2026-01-22 15:16:53,480 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:53] "[32mPOST /tournament HTTP/1.1[0m" 302 -
+2026-01-22 15:16:53,784 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:53,787 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:53] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:54,038 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:54] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:54,106 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:54] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:56,451 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:56] "[32mPOST /select_category_post HTTP/1.1[0m" 302 -
+2026-01-22 15:16:56,756 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:56,759 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:56] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:57,007 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:57] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:57,079 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:57] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:16:58,580 - root - INFO - Tournament route called, method=POST, mode=teams
+2026-01-22 15:16:58,580 - root - INFO - Tournament POST: selected_option=0, correct_option=1, is_correct=True, mode=teams
+2026-01-22 15:16:58,580 - root - INFO - Teams mode: current_team=53, team_questions_answered={'53': 2, '54': 2}
+2026-01-22 15:16:58,580 - root - INFO - After increment: team_questions_answered={'53': 3, '54': 2}
+2026-01-22 15:16:58,586 - root - INFO - Score updated: team_scores={'53': 3, '54': 1}
+2026-01-22 15:16:58,586 - root - INFO - Before advance: current_question_index=5, question_sequence=['53', '54', '53', '54', '53', '54']
+2026-01-22 15:16:58,586 - root - INFO - Switched to current_team=54
+2026-01-22 15:16:58,587 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:58] "[32mPOST /tournament HTTP/1.1[0m" 302 -
+2026-01-22 15:16:58,895 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:16:58,900 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:58] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:16:59,149 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:59] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:16:59,217 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:16:59] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:17:00,956 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:00] "[32mPOST /select_category_post HTTP/1.1[0m" 302 -
+2026-01-22 15:17:01,260 - root - INFO - Tournament route called, method=GET, mode=teams
+2026-01-22 15:17:01,264 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:01] "GET /tournament HTTP/1.1" 200 -
+2026-01-22 15:17:01,512 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:01] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:17:01,582 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:01] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:17:04,738 - root - INFO - Tournament route called, method=POST, mode=teams
+2026-01-22 15:17:04,738 - root - INFO - Tournament POST: selected_option=0, correct_option=1, is_correct=True, mode=teams
+2026-01-22 15:17:04,738 - root - INFO - Teams mode: current_team=54, team_questions_answered={'53': 3, '54': 2}
+2026-01-22 15:17:04,738 - root - INFO - After increment: team_questions_answered={'53': 3, '54': 3}
+2026-01-22 15:17:04,744 - root - INFO - Score updated: team_scores={'53': 3, '54': 2}
+2026-01-22 15:17:04,744 - root - INFO - Before advance: current_question_index=6, question_sequence=['53', '54', '53', '54', '53', '54']
+2026-01-22 15:17:04,744 - root - INFO - Ending tournament
+2026-01-22 15:17:04,745 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:04] "[32mPOST /tournament HTTP/1.1[0m" 302 -
+2026-01-22 15:17:05,056 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:05] "[32mGET /end_tournament HTTP/1.1[0m" 302 -
+2026-01-22 15:17:05,310 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:05] "GET /main_menu HTTP/1.1" 200 -
+2026-01-22 15:17:05,362 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:05] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:17:05,636 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:05] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:17:10,796 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:10] "GET /teams HTTP/1.1" 200 -
+2026-01-22 15:17:11,121 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:17:11] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:18:46,069 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:18:46] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:18:46,095 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:18:46] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-01-22 15:18:49,265 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:18:49] "GET /mode_selection HTTP/1.1" 200 -
+2026-01-22 15:18:49,614 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:18:49] "[36mGET /static/css/style.css HTTP/1.1[0m" 304 -
+2026-01-22 15:18:49,624 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:18:49] "[33mGET /.well-known/appspecific/com.chrome.devtools.json HTTP/1.1[0m" 404 -
+2026-01-22 15:18:49,624 - werkzeug - INFO - 127.0.0.1 - - [22/Jan/2026 15:18:49] "[36mGET /static/images/Genial2-1.png HTTP/1.1[0m" 304 -
+2026-01-22 15:18:50,056 - werkzeug - INFO -  * Detected change in 'D:\\Coding\\Python\\Code\\app.py', reloading
+2026-01-22 15:18:50,116 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:19:08,380 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:19:30,896 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:19:41,698 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:19:58,086 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:20:17,281 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:20:37,673 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:21:01,892 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:21:29,578 - werkzeug - INFO -  * Restarting with stat
+2026-01-22 15:29:05,986 - werkzeug - INFO -  * Restarting with stat

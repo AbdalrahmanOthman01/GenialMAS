@@ -1,0 +1,356 @@
+{% extends "base.html" %}
+
+{% block title %}Login - Who Wants to Be a Millionaire{% endblock %}
+
+{% block extra_head %}
+<style>
+    /* Clean up the container and margins to ensure true full-screen */
+    .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    body {
+        overflow: hidden;
+        background-color: var(--main-bg);
+    }
+    /* Make navbar transparent and overlay it */
+    nav.navbar {
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        position: absolute !important;
+        width: 100%;
+        z-index: 1000;
+        top: 0;
+    }
+    /* Ensure navbar content is visible against dark background */
+    nav.navbar .navbar-brand, 
+    nav.navbar .navbar-text {
+        color: #ffffff !important;
+        text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+    }
+    [data-theme="light"] nav.navbar .navbar-brand,
+    [data-theme="light"] nav.navbar .navbar-text {
+        color: var(--primary-text) !important;
+        text-shadow: none;
+    }
+    
+    /* Center the navbar content in a container */
+    nav.navbar .container {
+        max-width: 1320px !important;
+        padding-left: 1.5rem !important;
+        padding-right: 1.5rem !important;
+        margin: 0 auto !important;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div id="login-wrapper" class="d-flex min-vh-100 w-100 m-0 p-0 overflow-hidden" style="margin-top: -1.5rem;">
+
+    <!-- Background Section -->
+    <div class="d-none d-md-flex col-md-6 bg-gradient-apple align-items-center justify-content-center position-relative overflow-hidden">
+        <div class="background-overlay"></div>
+        <div class="text-center text-white position-relative z-1 px-5">
+            <div class="logo-container mb-5">
+                <img src="{{ url_for('static', filename='images/Genial2-1.png') }}" alt="Logo" class="logo-large img-fluid">
+            </div>
+            <h1 class="display-3 font-weight-bold mb-3 animate-fade-in tracking-tight">Who Wants to Be a Millionaire</h1>
+            <p class="lead animate-fade-in-delay opacity-75">Test your knowledge and win big prizes!</p>
+        </div>
+    </div>
+
+    <!-- Login Form Section -->
+    <div class="col-12 col-md-6 col-lg-6 d-flex align-items-center justify-content-center p-4">
+        <div class="w-100" style="max-width: 400px;">
+            <div class="text-center mb-5">
+                <h1 class="h3 mb-3 font-weight-bold" style="color: var(--primary-text);">
+                    <i class="fas fa-sign-in-alt me-2" style="color: var(--primary-accent);"></i>
+                    Welcome Back
+                </h1>
+                <p style="color: var(--muted-text);">Sign in to your account to continue</p>
+            </div>
+
+            <div class="card glass-card shadow-lg border-0">
+                <div class="card-body p-5">
+                <form method="POST" class="user">
+                    {{ form.hidden_tag() }}
+                    <div class="form-group mb-4">
+                        <label for="username" class="form-label font-weight-bold" style="color: var(--primary-text);">
+                            <i class="fas fa-user me-2" style="color: var(--primary-accent);"></i>Username
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-0" style="color: var(--muted-text);">
+                                <i class="fas fa-at"></i>
+                            </span>
+                            {{ form.username(class="form-control form-control-lg border-0 bg-white bg-opacity-10" + (" is-invalid" if form.username.errors else ""),
+                                           placeholder="Enter your username") }}
+                        </div>
+                        {% if form.username.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.username.errors %}{{ error }}{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label for="password" class="form-label font-weight-bold" style="color: var(--primary-text);">
+                            <i class="fas fa-lock me-2" style="color: var(--primary-accent);"></i>Password
+                        </label>
+                        <div class="input-group">
+                            <span class="input-group-text bg-transparent border-0" style="color: var(--muted-text);">
+                                <i class="fas fa-key"></i>
+                            </span>
+                            {{ form.password(class="form-control form-control-lg border-0 bg-white bg-opacity-10" + (" is-invalid" if form.password.errors else ""),
+                                           placeholder="Enter your password") }}
+                        </div>
+                        {% if form.password.errors %}
+                            <div class="invalid-feedback d-block">
+                                {% for error in form.password.errors %}{{ error }}{% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="form-check">
+                                <input class="form-check-input" type="checkbox" id="remember">
+                                <label class="form-check-label" for="remember" style="color: var(--muted-text);">
+                                    Remember me
+                                </label>
+                            </div>
+                            <a href="#" class="text-decoration-none" style="color: var(--primary-accent);">Forgot password?</a>
+                        </div>
+                    </div>
+
+                    <div class="d-grid mb-4">
+                        {{ form.submit(class="btn btn-primary btn-lg py-3") }}
+                    </div>
+                </form>
+
+                <div class="text-center">
+                    <p style="color: var(--muted-text);" class="mb-3">Don't have an account yet?</p>
+                    <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg w-100">
+                        <i class="fas fa-user-plus me-2"></i>Create New Account
+                    </a>
+                </div>
+
+                <hr class="my-4" style="border-color: var(--border-color); opacity: 0.25;">
+
+                <div class="text-center">
+                    <p style="color: var(--muted-text);" class="small mb-0">Or sign in with</p>
+                    <div class="d-flex justify-content-center mt-3">
+                        <button class="btn btn-outline-secondary btn-sm me-2">
+                            <i class="fab fa-google"></i>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm me-2">
+                            <i class="fab fa-facebook-f"></i>
+                        </button>
+                        <button class="btn btn-outline-secondary btn-sm">
+                            <i class="fab fa-github"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+.container {
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+#login-wrapper {
+    margin-top: -1.5rem; /* Offset the margin-bottom from the navbar in base.html if any */
+}
+
+.bg-gradient-apple {
+    background: linear-gradient(135deg, #1d1d1f 0%, #434345 100%);
+}
+
+[data-theme="dark"] .bg-gradient-apple {
+    background: linear-gradient(135deg, #000000 0%, #1d1d1f 100%);
+}
+
+.logo-large {
+    max-width: 250px;
+    filter: drop-shadow(0 20px 40px rgba(0,0,0,0.3));
+    transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.logo-large:hover {
+    transform: scale(1.05) rotate(2deg);
+}
+
+.tracking-tight {
+    letter-spacing: -0.02em;
+}
+
+.logo-container {
+    position: relative;
+    display: inline-block;
+}
+
+.logo-container::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: -10px;
+    right: -10px;
+    bottom: -10px;
+    background: var(--primary-gradient);
+    border-radius: 25px;
+    z-index: -1;
+    opacity: 0.3;
+    animation: pulse-bg 3s ease-in-out infinite;
+}
+
+@keyframes pulse-bg {
+    0%, 100% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.05); opacity: 0.5; }
+}
+
+.form-control:focus {
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25) !important;
+    transform: translateY(-2px);
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+    transition: left 0.5s;
+}
+
+.btn-primary:hover::before {
+    left: 100%;
+}
+
+.input-group-text {
+    border: 2px solid var(--glass-border) !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    backdrop-filter: blur(10px);
+}
+
+.card {
+    animation: slideUp 0.8s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(50px) scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.background-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.1);
+    z-index: 0;
+}
+
+.animate-fade-in {
+    animation: fadeIn 1s ease-out;
+}
+
+.animate-fade-in-delay {
+    animation: fadeIn 1s ease-out 0.5s both;
+    opacity: 0;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.glass-card {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 24px;
+}
+
+[data-theme="dark"] .glass-card {
+    background: rgba(28, 28, 30, 0.7);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.form-control {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+}
+
+.input-group-text {
+    background: var(--glass-bg) !important;
+    border: 1px solid var(--glass-border) !important;
+}
+
+.animate-fade-in,
+.animate-fade-in-delay {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+/* Responsive adjustments */
+@media (max-width: 576px) {
+    .display-4 {
+        font-size: 2rem;
+    }
+    .lead {
+        font-size: 1rem;
+    }
+    .card-body {
+        padding: 1.5rem;
+    }
+    .logo {
+        max-width: 120px;
+    }
+}
+
+@media (min-width: 992px) and (max-width: 1199px) {
+    .display-4 {
+        font-size: 2.5rem;
+    }
+}
+
+@media (min-width: 1400px) {
+    .display-4 {
+        font-size: 4rem;
+    }
+    .logo {
+        max-width: 300px;
+    }
+    .card-body {
+        padding: 3rem;
+    }
+}
+</style>
+{% endblock %}

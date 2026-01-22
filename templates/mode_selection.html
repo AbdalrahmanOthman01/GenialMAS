@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Tournament Mode - Who Wants to Be a Millionaire{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center align-items-center min-vh-100">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-lg">
+            <div class="card-body p-5 text-center">
+                <div class="mb-5">
+                    <img src="{{ url_for('static', filename='images/Genial2-1.png') }}" alt="Logo" class="logo mb-4">
+                    <h1 class="h2 mb-3 font-weight-bold text-white">
+                        <i class="fas fa-trophy text-warning me-2"></i>
+                        Tournament Mode
+                    </h1>
+                    <p class="text-white-50">Choose your tournament type</p>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-12">
+                        <a href="{{ url_for('team_selection') }}" class="btn btn-primary btn-lg w-100 py-4 mb-3">
+                            <i class="fas fa-users fa-2x me-3"></i>
+                            <div class="text-start">
+                                <div class="h5 mb-1">Teams Mode</div>
+                                <small>Two teams compete against each other</small>
+                            </div>
+                        </a>
+                    </div>
+
+                    <div class="col-12">
+                        <a href="{{ url_for('individual_selection') }}" class="btn btn-success btn-lg w-100 py-4 mb-3">
+                            <i class="fas fa-user fa-2x me-3"></i>
+                            <div class="text-start">
+                                <div class="h5 mb-1">Individual Mode</div>
+                                <small>Single player competes for points</small>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="mt-4">
+                    <a href="{{ url_for('main_menu') }}" class="btn btn-outline-light btn-lg">
+                        <i class="fas fa-arrow-left me-2"></i>Back to Main Menu
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
